@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas Sin Barreras | Prototipo</title>
+<style>
+:root{--green:#167a55;--green2:#e4f5ec;--blue:#2456a6;--ink:#19312a;--muted:#5b6b65;--cream:#f7faf7;--yellow:#fff2c9;--red:#a93e38;--line:#dce8e1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.45}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:15px;padding:13px 17px;font-weight:700;background:var(--green);color:white;min-height:48px}button:focus,input:focus,select:focus{outline:3px solid #f2b632;outline-offset:2px}button.secondary{background:#eaf1ed;color:var(--ink);border:1px solid var(--line)}button.blue{background:var(--blue)}button.small{padding:8px 12px;min-height:38px;font-size:15px}.wrap{max-width:1100px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;background:var(--green2);border-radius:16px;display:grid;place-items:center;font-size:28px}.brand h1{font-size:22px;margin:0}.brand p{margin:0;color:var(--muted);font-size:14px}.pill{background:var(--yellow);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}.hero{background:linear-gradient(120deg,#e5f5eb,#edf4ff);border-radius:26px;padding:26px;margin:20px 0}.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px}.hero p{max-width:650px;margin:0 0 18px;color:#40564d}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{background:white;border:2px solid var(--line);border-radius:22px;padding:20px;text-align:left;color:var(--ink);min-height:145px;display:flex;flex-direction:column;gap:8px}.tile:hover{border-color:var(--green)}.tile .emoji{font-size:35px}.tile strong{font-size:20px}.tile span:last-child{color:var(--muted);font-weight:400}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px 0}.panel h2{margin:0 0 8px;font-size:27px}.muted{color:var(--muted)}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.space{justify-content:space-between}.balance{background:var(--green2);padding:17px;border-radius:18px}.balance small{display:block;color:var(--muted)}.balance strong{font-size:30px;color:var(--green)}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{border:1px solid var(--line);border-radius:17px;padding:14px;background:white}.product .pic{font-size:40px}.product h3{margin:3px 0}.product .price{font-weight:700;margin:6px 0 10px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.big-number{font-size:30px;font-weight:800;color:var(--green)}.feedback{padding:14px;border-radius:14px;background:var(--green2);margin:12px 0}.warning{background:var(--yellow)}.danger{background:#fde9e7;color:var(--red)}.choice{display:block;width:100%;text-align:left;margin:10px 0;background:#eef3ff;color:var(--ink);border:2px solid #d9e4ff}.choice.correct{border-color:var(--green);background:var(--green2)}.choice.wrong{border-color:#d16a60;background:#fde9e7}.progress{height:12px;border-radius:99px;background:#e4ebe7;overflow:hidden}.progress div{height:100%;background:var(--green);width:0}.navbottom{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.navbottom button{flex:1}.hidden{display:none!important}label{font-weight:700;display:block;margin:12px 0 5px}input,select{padding:12px;border:1px solid #a9bdb2;border-radius:12px;width:100%;background:white}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f4f8f5;border-radius:15px;padding:14px}.stat strong{display:block;font-size:24px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}.toast{margin:12px 0;padding:13px;border-radius:13px;background:#edf4ff}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.barrow{margin:15px 0}.barrow label{margin:0 0 7px}.barrow .progress{margin-top:7px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.products{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{min-height:180px}.hero{padding:36px}.panel{padding:26px}}
+@media(max-width:420px){.wrap{padding:13px}.panel{padding:16px}.grid{gap:9px}.tile{padding:14px;min-height:130px}.tile strong{font-size:17px}.statgrid{grid-template-columns:1fr}.brand h1{font-size:19px}}
+.tablewrap{overflow-x:auto}button:disabled{opacity:.5;cursor:not-allowed}.big-number{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">🌱</div><div><h1>Finanzas Sin Barreras</h1><p>Aprende a manejar tu dinero paso a paso</p></div></div>
+ <span class="pill">DEMO · DINERO FICTICIO</span>
+</header>
+<main id="app" aria-live="polite"></main>
+<div class="footer">Prototipo académico · Cajero y transacciones simulados · No usa dinero real ni datos bancarios · Puedes reiniciar la demostración cuando quieras.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const initial=()=>({balance:20000,cash:0,spent:0,cart:[],savings:0,goal:30000,lessons:{shopping:false,budget:false,savings:false,fraud:false},history:[],user:'Amigo/a'});
+let state; try{state=JSON.parse(localStorage.getItem('fsb-demo-state'))||initial()}catch(e){state=initial()}
+if(typeof state.cash!=='number') state.cash=0; if(!Array.isArray(state.history)) state.history=[];
+try{products=products.concat((state.customProducts||[]).filter(p=>p&&p.id&&p.name&&Number(p.price)>0&&!products.some(d=>d.id===p.id)));}catch(e){}
+function save(){try{localStorage.setItem('fsb-demo-state',JSON.stringify(state))}catch(e){}}
+function speak(text){if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='es-CO';speechSynthesis.speak(u)}else alert(text)}
+function btn(label,fn,cls='',disabled=false){return `<button class="${cls}" onclick="${fn}" ${disabled?'disabled':''}>${label}</button>`}
+function home(){ $('#app').innerHTML=`
+<section class="hero"><h2>¡Hola, ${esc(state.user)}! 👋</h2><p>Aquí puedes practicar compras, retiros en cajero, depósitos y revisar tus movimientos. Todo funciona con dinero ficticio para que aprendas a tu ritmo.</p><div class="row">${btn('🔊 Escuchar bienvenida',`speak('Hola. Aquí puedes practicar cómo comprar, organizar tu dinero, ahorrar y reconocer mensajes sospechosos.')`,'secondary')} ${btn('Empezar a aprender ↓',"document.getElementById('modules').scrollIntoView({behavior:'smooth'})")}</div></section>
+<div class="statgrid"><div class="stat"><span class="muted">Saldo en cuenta de práctica</span><strong>${money(state.balance)}</strong></div><div class="stat"><span class="muted">Efectivo en mano</span><strong>${money(state.cash)}</strong></div><div class="stat"><span class="muted">Mi ahorro</span><strong>${money(state.savings)}</strong></div></div>
+<section class="panel" id="modules"><div class="section-head"><h2>¿Qué quieres practicar?</h2><span class="muted">Elige una actividad</span></div><div class="grid">
+<button class="tile" onclick="shopping()"><span class="emoji">🛒</span><strong>Practicar compras</strong><span>Elige productos y revisa el cambio.</span></button>
+<button class="tile" onclick="budget()"><span class="emoji">👛</span><strong>Mi presupuesto</strong><span>Aprende qué entra, qué sale y qué queda.</span></button>
+<button class="tile" onclick="savings()"><span class="emoji">🐷</span><strong>Mi ahorro</strong><span>Avanza hacia una meta.</span></button>
+<button class="tile" onclick="fraud()"><span class="emoji">🛡️</span><strong>Cuidado con fraudes</strong><span>Descubre cómo actuar con seguridad.</span></button>
+<button class="tile" onclick="atm()"><span class="emoji">🏧</span><strong>Cajero automático</strong><span>Practica retiros y depósitos con dinero ficticio.</span></button>
+<button class="tile" onclick="transactions()"><span class="emoji">🧾</span><strong>Mis transacciones</strong><span>Consulta los movimientos de tu cuenta de práctica.</span></button>
+</div></section>
+<section class="panel"><div class="section-head"><div><h2>Mi progreso</h2><p class="muted">Cada práctica es una oportunidad para aprender.</p></div>${btn('Ver panel de acompañante','caregiver()','secondary')}</div>
+<div class="progress"><div style="width:${Object.values(state.lessons).filter(Boolean).length*25}%"></div></div><p>${Object.values(state.lessons).filter(Boolean).length} de 4 actividades completadas.</p></section>
+<div class="navbottom">${btn('🏠 Inicio','home()','secondary')}${btn('🆘 Necesito ayuda','help()','blue')}${btn('↻ Reiniciar demo','resetDemo()','secondary')}</div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let products=[{id:'bread',name:'Pan',price:3000,emoji:'🍞'},{id:'milk',name:'Leche',price:4500,emoji:'🥛'},{id:'rice',name:'Arroz',price:6000,emoji:'🍚'},{id:'choc',name:'Chocolate',price:9000,emoji:'🍫'}];
+function shopping(){
+ let total=state.cart.reduce((a,id)=>a+(products.find(p=>p.id===id)?.price||0),0);
+ $('#app').innerHTML=`<section class="panel"><div class="section-head"><div><h2>🛒 Practicar compras</h2><p class="muted">Elige productos y revisa cuánto cuestan. Todo es dinero ficticio.</p></div>${btn('🔊 Escuchar instrucciones',"speak('Elige los productos que quieres comprar. Luego revisa el total y el cambio.')",'secondary')}</div>
+ <div class="balance"><small>Dinero disponible</small><strong>${money(state.balance)}</strong></div><h3>1. Elige tus productos</h3>
+ <div class="products">${products.map(p=>`<article class="product"><div class="pic">${esc(p.emoji||'🛍️')}</div><h3>${esc(p.name)}</h3><div class="price">${money(p.price)}</div>${btn(state.cart.includes(p.id)?'✓ Agregado':'Agregar',`addCart('${p.id}')`,state.cart.includes(p.id)?'secondary':'')}</article>`).join('')}</div>
+ <h3>2. Revisa tu compra</h3>${state.cart.length?state.cart.map(id=>{let p=products.find(x=>x.id===id);return p?`<div class="cartline"><span>${esc(p.emoji||'🛍️')} ${esc(p.name)}</span><strong>${money(p.price)}</strong></div>`:''}).join(''):'<p class="muted">Todavía no has elegido productos.</p>'}
+ <div class="row space" style="margin-top:14px"><div>Total <div class="big-number">${money(total)}</div></div><div>${btn('Vaciar compra','clearCart()','secondary')}</div></div>${total>state.balance?'<div class="feedback warning">Tu compra cuesta más de lo que tienes. Quita algún producto e inténtalo otra vez.</div>':''}
+ <div class="row">${btn('Pagar y revisar cambio','payCart()','',total===0||total>state.balance)}${btn('Volver al inicio','home()','secondary')}</div>
+ <details class="panel" style="margin-top:20px;background:#f5faf7"><summary style="font-weight:700;cursor:pointer;padding:8px">⚙️ Acompañante: añadir productos</summary>
+ <p class="muted">Añade productos que la persona suele comprar. Se guardarán en este navegador y estarán disponibles en próximas prácticas.</p>
+ <div class="formgrid"><label>Nombre del producto<input id="newProductName" maxlength="45" placeholder="Ej. Jabón"></label><label>Precio ficticio (COP)<input id="newProductPrice" type="number" min="1" max="10000000" step="500" placeholder="Ej. 3500"></label><label>Emoji (opcional)<input id="newProductEmoji" maxlength="4" placeholder="🧼"></label></div>
+ <div class="row">${btn('Añadir producto','addCustomProduct()')}${btn('Restaurar productos iniciales','resetCustomProducts()','secondary')}</div><div id="productManagerMessage" aria-live="polite"></div>
+ <h4>Productos personalizados</h4>${(state.customProducts||[]).length?(state.customProducts||[]).map(p=>`<div class="cartline"><span>${esc(p.emoji||'🛍️')} ${esc(p.name)} · ${money(p.price)}</span>${btn('Eliminar',`removeCustomProduct('${p.id}')`,'secondary')}</div>`).join(''):'<p class="muted">Todavía no se han añadido productos personalizados.</p>'}
+ </details><div id="result"></div></section><div class="navbottom">${btn('🆘 Necesito ayuda','help()','blue')}</div>`;
+}
+function addCustomProduct(){
+ const name=(document.getElementById('newProductName')?.value||'').trim(), price=Number(document.getElementById('newProductPrice')?.value), emoji=(document.getElementById('newProductEmoji')?.value||'🛍️').trim().slice(0,4)||'🛍️';
+ if(!name||!Number.isFinite(price)||price<=0||price>10000000){const m=document.getElementById('productManagerMessage');if(m)m.innerHTML='<div class="feedback warning">Escribe un nombre y un precio válido mayor que $0.</div>';return}
+ const id='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6), p={id,name,price:Math.round(price),emoji};
+ if(!Array.isArray(state.customProducts))state.customProducts=[];state.customProducts.push(p);products.push(p);save();shopping();
+}
+function removeCustomProduct(id){state.customProducts=(state.customProducts||[]).filter(p=>p.id!==id);state.cart=state.cart.filter(x=>x!==id);products=products.filter(p=>p.id!==id);save();shopping()}
+function resetCustomProducts(){if(!confirm('¿Eliminar todos los productos personalizados? Los productos iniciales se conservarán.'))return;const ids=(state.customProducts||[]).map(p=>p.id);state.cart=state.cart.filter(id=>!ids.includes(id));state.customProducts=[];products=products.filter(p=>!ids.includes(p.id));save();shopping()}
+function addCart(id){if(!state.cart.includes(id))state.cart.push(id);shopping()}
+function clearCart(){state.cart=[];shopping()}
+function payCart(){let total=state.cart.reduce((a,id)=>a+products.find(p=>p.id===id).price,0);if(!total||total>state.balance)return;let change=state.balance-total;state.balance=change;state.spent+=total;state.history.unshift({type:'Compra',description:'Compra de práctica',amount:-total,balanceAfter:state.balance,date:new Date().toISOString()});state.lessons.shopping=true;state.cart=[];save();shopping();$('#result').innerHTML=`<div class="feedback"><h3>🎉 ¡Muy bien! Compra completada</h3><p>Pagaste ${money(total)}.</p><p>Tu cambio es:</p><div class="big-number">${money(change)}</div><p>Este dinero sigue siendo ficticio. ¡Puedes practicar de nuevo!</p>${btn('Escuchar resultado',`speak('Muy bien. Tu compra costó ${total} pesos. Tu cambio es ${change} pesos.')`,'secondary')}</div>`}
+function budget(){$('#app').innerHTML=`<section class="panel"><h2>👛 Mi presupuesto</h2><p>Aprende a organizar tu dinero con un ejemplo sencillo.</p><div class="statgrid"><div class="stat">Dinero inicial<strong>${money(50000)}</strong></div><div class="stat">Gasto de ejemplo<strong>${money(8000)}</strong></div><div class="stat">Dinero que queda<strong>${money(42000)}</strong></div></div><div class="feedback"><strong>Recuerda:</strong> dinero que tienes − dinero que gastas = dinero que te queda.</div><h3>Prueba tú</h3><p>Tienes ${money(30000)} y compras algo que cuesta ${money(12000)}. ¿Cuánto dinero te queda?</p>${['$18.000','$12.000','$42.000'].map((x,i)=>`<button class="choice" onclick="budgetAnswer(${i})">${x}</button>`).join('')}<div id="budgetResult"></div><div class="navbottom">${btn('Volver al inicio','home()','secondary')}${btn('🆘 Necesito ayuda','help()','blue')}</div></section>`}
+function budgetAnswer(i){let el=$('#budgetResult');if(i===0){state.lessons.budget=true;save();el.innerHTML='<div class="feedback"><strong>¡Correcto! 🌟</strong><p>$30.000 − $12.000 = $18.000. ¡Has calculado cuánto queda!</p></div>'}else el.innerHTML='<div class="feedback warning"><strong>Vamos a intentarlo de nuevo.</strong><p>Resta $12.000 de $30.000. Puedes usar una calculadora o pedir que te lean la pregunta.</p></div>'}
+function savings(){let pct=Math.min(100,Math.round(state.savings/state.goal*100));$('#app').innerHTML=`<section class="panel"><h2>🐷 Mi ahorro</h2><p>Elige una meta y observa cómo te acercas a ella. Todo es una simulación.</p><label for="goal">Mi meta de ahorro (pesos)</label><input id="goal" type="number" min="1000" step="1000" value="${state.goal}"><label for="addsave">¿Cuánto quieres guardar ahora?</label><input id="addsave" type="number" min="0" step="1000" value="5000"><div class="balance" style="margin:16px 0"><small>Mi ahorro de práctica</small><strong>${money(state.savings)}</strong><div class="progress"><div style="width:${pct}%"></div></div><p>${pct}% de tu meta</p></div><div class="row">${btn('Guardar dinero','addSavings()')}${btn('Volver al inicio','home()','secondary')}</div><div id="saveResult"></div><p class="muted">Consejo: puedes ahorrar poco a poco. No tienes que alcanzar tu meta en un solo día.</p></section>`}
+function addSavings(){let goal=Number($('#goal').value),amount=Number($('#addsave').value);if(goal<1000||amount<0||!Number.isFinite(goal+amount)){$('#saveResult').innerHTML='<div class="feedback warning">Escribe cantidades válidas.</div>';return}state.goal=goal;state.savings+=amount;state.lessons.savings=state.savings>=goal;save();savings();$('#saveResult').innerHTML=`<div class="feedback">${state.savings>=goal?'🎉 ¡Llegaste a tu meta!':'¡Buen trabajo! Has añadido '+money(amount)+' a tu ahorro.'}</div>`}
+const scamQ=[{q:'Recibes un mensaje que dice: “Ganaste un premio. Envíame tu clave bancaria para recibirlo”. ¿Qué haces?',opts:['Comparto mi clave','Me detengo y consulto a alguien de confianza','Respondo con mi contraseña'],correct:1,why:'No compartas claves ni contraseñas. Detente y consulta por un canal confiable.'},{q:'Una persona te presiona para comprar algo ahora mismo y no te deja pensar. ¿Qué puedes hacer?',opts:['Pedir tiempo y hablar con alguien de confianza','Comprar inmediatamente','Dar todos mis datos'],correct:0,why:'Puedes detenerte, pedir tiempo y buscar orientación antes de decidir.'},{q:'Un mensaje desconocido incluye un enlace y pide tus datos personales. ¿Qué es más seguro?',opts:['Abrir el enlace rápidamente','Enviar mis datos','No abrirlo y verificar por un canal oficial'],correct:2,why:'No entregues datos mediante enlaces sospechosos. Verifica la información con una fuente oficial.'}];let qi=0;
+function fraud() {qi=0;showFraud()}
+function showFraud(answer=null){let q=scamQ[qi];$('#app').innerHTML=`<section class="panel"><h2>🛡️ Cuidado con fraudes</h2><p class="muted">Caso ${qi+1} de ${scamQ.length}. Lee el mensaje o escucha la pregunta.</p><div class="feedback warning"><div style="font-size:36px">📩</div><h3>${q.q}</h3>${btn('🔊 Escuchar pregunta',`speak(${JSON.stringify(q.q)})`,'secondary')}</div><h3>¿Qué harías?</h3>${q.opts.map((o,i)=>`<button class="choice" onclick="fraudAnswer(${i})">${o}</button>`).join('')}<div id="fraudResult"></div><div class="navbottom">${btn('Volver al inicio','home()','secondary')}${btn('🆘 Necesito ayuda','help()','blue')}</div></section>`}
+function fraudAnswer(i){let q=scamQ[qi],correct=i===q.correct;document.querySelectorAll('.choice').forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add('correct');if(n===i&&!correct)b.classList.add('wrong')});$('#fraudResult').innerHTML=`<div class="feedback ${correct?'':'warning'}"><strong>${correct?'¡Muy bien!':'Vamos a aprenderlo juntos.'}</strong><p>${q.why}</p>${btn(qi===scamQ.length-1?'Terminar actividad':'Siguiente caso',`nextFraud(${correct})`)}</div>`}
+function nextFraud(correct){if(qi<scamQ.length-1){qi++;showFraud()}else{state.lessons.fraud=true;save();$('#app').innerHTML=`<section class="panel"><h2>🌟 Actividad terminada</h2><p>Has practicado cómo detenerte y actuar con cuidado ante mensajes sospechosos.</p><div class="feedback">Recuerda: no compartas claves, no te dejes presionar y consulta con alguien de confianza si tienes dudas.</div>${btn('Volver al inicio','home()')}</section>`}}
+function help(){$('#app').innerHTML=`<section class="panel"><h2>🆘 Necesito ayuda</h2><p>Está bien pedir ayuda. Puedes elegir lo que necesitas.</p><div class="grid"><button class="tile" onclick="speak('Vuelve a leer la instrucción despacio. Puedes hacerlo a tu ritmo.')"><span class="emoji">🔊</span><strong>Escuchar de nuevo</strong><span>La aplicación lee la instrucción.</span></button><button class="tile" onclick="alert('Ejemplo: primero elige un producto, luego revisa el total y por último paga con dinero ficticio.')"><span class="emoji">👀</span><strong>Ver un ejemplo</strong><span>Observa los pasos antes de intentarlo.</span></button><button class="tile" onclick="speak('Puedes llamar a tu acompañante o a una persona de confianza para que te ayude.')"><span class="emoji">🤝</span><strong>Pedir acompañamiento</strong><span>Busca una persona de confianza.</span></button><button class="tile" onclick="home()"><span class="emoji">🏠</span><strong>Volver al inicio</strong><span>Regresa al menú principal.</span></button></div></section>`}
+
+
+const atmGuideSteps = [
+ {title:'Antes de empezar',emoji:'🧍',text:'Ten tu tarjeta a mano y piensa cuánto dinero necesitas retirar. Busca un cajero en un lugar seguro. No aceptes ayuda de desconocidos ni compartas tu clave.',tip:'Si te sientes inseguro/a, detente y busca ayuda de una persona de confianza o del banco.'},
+ {title:'Reconoce el cajero',emoji:'🏧',text:'Mira la pantalla y ubica la ranura de la tarjeta o el lector sin contacto, el teclado y la salida de dinero. La ubicación cambia según el cajero.',tip:'No introduzcas la tarjeta si ves piezas sueltas, extrañas o algo que parezca manipulado.'},
+ {title:'Usa tu tarjeta',emoji:'💳',text:'Sigue las indicaciones de la pantalla. Inserta la tarjeta o acércala al lector solo si ese cajero lo permite. No fuerces la tarjeta.',tip:'Si el cajero retiene la tarjeta o aparece un mensaje que no entiendes, no compartas tu clave. Contacta al banco por un canal oficial.'},
+ {title:'Escribe tu clave con privacidad',emoji:'🔒',text:'Cubre el teclado con la otra mano y escribe tu clave sin que otras personas la vean. No la digas en voz alta ni la compartas.',tip:'La aplicación nunca te pedirá que escribas tu clave bancaria real.'},
+ {title:'Elige el retiro',emoji:'👆',text:'En la pantalla, busca una opción como “Retiro” o “Retiro de efectivo”. Si pregunta por el tipo de cuenta, elige la que corresponda a tu tarjeta según las instrucciones de tu banco.',tip:'Si no entiendes una opción, no adivines. Cancela si es seguro hacerlo y pide orientación oficial.'},
+ {title:'Indica cuánto necesitas',emoji:'💵',text:'Selecciona una cantidad disponible o escribe el valor. Revisa los números con calma antes de confirmar. Puede haber límites o cargos que la pantalla debe mostrar.',tip:'Retira solo la cantidad que necesitas y que puedes retirar de tu cuenta.'},
+ {title:'Recoge el efectivo',emoji:'🧾',text:'Espera a que el cajero termine. Recoge el dinero cuando salga y cuenta los billetes con discreción. Toma el comprobante si lo necesitas.',tip:'No te alejes mientras el cajero todavía esté procesando la operación.'},
+ {title:'Termina y guarda todo',emoji:'✅',text:'Recoge tu tarjeta si el cajero la devuelve. Comprueba que la operación haya terminado, guarda el dinero y el comprobante y retírate a un lugar seguro.',tip:'Si el dinero no sale o el valor no coincide, conserva la información de la operación y contacta al banco por un canal oficial.'}
+];
+let atmGuideIndex = 0;
+function atmGuide(){atmGuideIndex=0;renderAtmGuide()}
+function atmDiagram(part){
+ const g=p=>part===p?'#ffe08a':'#d7e8f0', st=p=>part===p?'#bd7a00':'#52768a';
+ return `<div style="background:#edf7f7;border-radius:18px;padding:12px;margin:14px 0">
+ <svg viewBox="0 0 320 315" role="img" aria-label="Ilustración de cajero con pantalla, lector de tarjeta, teclado y salida de efectivo" style="width:100%;max-width:330px;display:block;margin:auto">
+ <defs><linearGradient id="atmMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7897aa"/><stop offset="1" stop-color="#344e65"/></linearGradient><linearGradient id="atmScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1888d0"/><stop offset="1" stop-color="#07549b"/></linearGradient></defs>
+ <ellipse cx="160" cy="300" rx="112" ry="8" fill="#c8dddd"/><rect x="48" y="10" width="224" height="285" rx="18" fill="url(#atmMetal)" stroke="#29465a" stroke-width="2"/><rect x="62" y="24" width="196" height="257" rx="10" fill="#e5edf1"/>
+ <rect x="78" y="40" width="164" height="82" rx="7" fill="${g('screen')}" stroke="${st('screen')}" stroke-width="${part==='screen'?4:2}"/><rect x="88" y="50" width="144" height="62" rx="4" fill="url(#atmScreen)"/><text x="160" y="77" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">CAJERO DE PRÁCTICA</text><text x="160" y="94" font-size="9" fill="#fff" text-anchor="middle">Sigue las instrucciones</text>
+ <rect x="80" y="137" width="68" height="22" rx="5" fill="${g('card')}" stroke="${st('card')}" stroke-width="${part==='card'?4:2}"/><rect x="91" y="144" width="46" height="8" rx="2" fill="#263b4b"/>
+ <rect x="171" y="135" width="72" height="68" rx="7" fill="${g('keypad')}" stroke="${st('keypad')}" stroke-width="${part==='keypad'?4:2}"/>${Array.from({length:12},(_,i)=>`<rect x="${180+(i%3)*18}" y="${143+Math.floor(i/3)*13}" width="13" height="9" rx="2" fill="#fbfdff" stroke="#9db2bf"/>`).join('')}
+ <rect x="80" y="180" width="68" height="18" rx="4" fill="#d5e1e7" stroke="#9fb4c0"/><text x="114" y="192" font-size="7" text-anchor="middle" fill="#425c6b">COMPROBANTE</text>
+ <rect x="80" y="224" width="163" height="36" rx="6" fill="${g('cash')}" stroke="${st('cash')}" stroke-width="${part==='cash'?4:2}"/><rect x="91" y="234" width="141" height="16" rx="3" fill="#243e50"/><path d="M115 240h25l5 5h-25z M153 240h25l5 5h-25z" fill="#9ad3b2"/>
+ <g font-size="10" font-weight="bold" fill="#14394b"><rect x="4" y="62" width="68" height="22" rx="7" fill="#fff" stroke="#7ca9b7"/><text x="38" y="76" text-anchor="middle">Pantalla</text><path d="M72 73L80 73" stroke="#52768a" stroke-width="1.5"/>
+ <rect x="202" y="106" width="114" height="22" rx="7" fill="#fff" stroke="#7ca9b7"/><text x="259" y="120" text-anchor="middle">Lector / tarjeta</text><path d="M202 117L148 148" stroke="#52768a" stroke-width="1.5" fill="none"/>
+ <rect x="213" y="174" width="103" height="22" rx="7" fill="#fff" stroke="#7ca9b7"/><text x="264" y="188" text-anchor="middle">Teclado</text><path d="M213 184L243 171" stroke="#52768a" stroke-width="1.5" fill="none"/>
+ <rect x="4" y="235" width="75" height="34" rx="7" fill="#fff" stroke="#7ca9b7"/><text x="41" y="249" text-anchor="middle">Salida de</text><text x="41" y="261" text-anchor="middle">efectivo</text><path d="M79 250L91 242" stroke="#52768a" stroke-width="1.5" fill="none"/></g></svg>
+ <p class="muted" style="text-align:center;font-size:13px;margin:6px 0">Toca una parte para conocer su función.</p>
+ <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${[['screen','🖥️ Pantalla'],['card','💳 Lector / tarjeta'],['keypad','🔢 Teclado'],['cash','💵 Salida de efectivo']].map(([p,l])=>`<button class="secondary" onclick="atmPartInfo('${p}')" style="font-size:14px">${l}</button>`).join('')}</div><div id="atmPartInfo"></div></div>`;
+}
+function atmPartInfo(part){
+ const info={screen:'La pantalla muestra las opciones y las instrucciones. Lee con calma antes de elegir.',card:'La ranura o lector permite usar la tarjeta. Sigue las instrucciones y no fuerces la tarjeta.',keypad:'El teclado permite ingresar números y elegir opciones. Cubre tu clave con la otra mano.',cash:'Aquí sale el dinero cuando termina la operación. Espera y recoge el efectivo con discreción.'};
+ const el=$('#atmPartInfo');if(el)el.innerHTML=`<div class="feedback"><strong>${info[part]}</strong>${btn('🔊 Escuchar',`speak(${JSON.stringify(info[part])})`,'secondary')}</div>`;
+}
+function renderAtmGuide(){
+ const s=atmGuideSteps[atmGuideIndex], progress=Math.round((atmGuideIndex+1)/atmGuideSteps.length*100);
+ $('#app').innerHTML=`<section class="panel">
+ <div class="section-head"><div><h2>🏧 Cajero automático</h2><p class="muted">Guía de retiro · Paso ${atmGuideIndex+1} de ${atmGuideSteps.length}</p></div><span class="pill">APRENDE A TU RITMO</span></div>
+ <div class="progress" style="height:10px;margin:14px 0 20px"><div style="width:${progress}%"></div></div>
+ <div class="feedback" style="text-align:center;padding:18px"><div style="font-size:48px" aria-hidden="true">${s.emoji}</div><h2 style="font-size:24px">${s.title}</h2><p style="font-size:18px">${s.text}</p>${btn('🔊 Escuchar este paso',`speak(${JSON.stringify(s.title+'. '+s.text+'. Consejo: '+s.tip)})`,'secondary')}</div>
+ ${atmDiagram(s.part)}
+ <div class="feedback warning"><strong>💡 Recuerda</strong><p>${s.tip}</p></div>
+ <div class="row space" style="margin-top:18px">${btn('← Anterior','atmGuidePrev()','secondary',atmGuideIndex===0)}${atmGuideIndex<atmGuideSteps.length-1?btn('Siguiente paso →','atmGuideNext()'):btn('Practicar lo aprendido','atmGuideQuiz()')}</div>
+ <div class="navbottom">${btn('Volver al menú del cajero','atm()','secondary')}${btn('Volver al inicio','home()','blue')}</div></section>`;
+}
+function atmGuidePrev(){if(atmGuideIndex>0)atmGuideIndex--;renderAtmGuide()}
+function atmGuideNext(){if(atmGuideIndex<atmGuideSteps.length-1)atmGuideIndex++;renderAtmGuide()}
+function atmGuideQuiz(){
+ $('#app').innerHTML=`<section class="panel"><h2>🌟 ¡Vamos a practicar!</h2><p>Una persona que está detrás de ti te ofrece ayuda y te pide que le digas tu clave. ¿Qué debes hacer?</p>
+ <button class="choice" onclick="atmQuizAnswer(false)">Decirle la clave para que me ayude.</button><button class="choice" onclick="atmQuizAnswer(true)">No compartirla, cubrir el teclado y buscar ayuda oficial si la necesito.</button>
+ <div id="atmQuizResult"></div><div class="navbottom">${btn('Volver a la guía','atmGuide()','secondary')}${btn('Volver al inicio','home','blue')}</div></section>`;
+}
+function atmQuizAnswer(ok){
+ document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+ $('#atmQuizResult').innerHTML=`<div class="feedback ${ok?'':'warning'}"><h3>${ok?'¡Correcto!':'Vamos a intentarlo otra vez.'}</h3><p>${ok?'Tu clave es privada. Nadie debe pedírtela. Si necesitas ayuda, usa los canales oficiales del banco.':'Nunca compartas tu clave. En un cajero, cubre el teclado y pide ayuda a través del banco o de alguien de confianza.'}</p>${btn(ok?'Volver al cajero':'Repetir pregunta',ok?'atm()':'atmGuideQuiz()')}</div>`;
+ if(ok){state.lessons.atmGuide=true;save()}
+}
+
+function atm(){
+  $('#app').innerHTML=`<section class="panel">
+  <div class="section-head"><div><h2>🏧 Cajero automático</h2><p class="muted">Practica operaciones con dinero ficticio. No ingreses claves reales.</p></div><span class="pill">SIMULACIÓN</span></div>
+  <div class="statgrid"><div class="stat"><span class="muted">Saldo en cuenta</span><strong>${money(state.balance)}</strong></div><div class="stat"><span class="muted">Efectivo que llevas</span><strong>${money(state.cash)}</strong></div></div>
+  <div class="feedback"><strong>¿Qué quieres hacer?</strong><p>Elige una opción. Después escribe la cantidad y revisa la confirmación.</p></div>
+  <div class="grid">
+    <button class="tile" onclick="atmGuide()"><span class="emoji">🧭</span><strong>Aprender paso a paso</strong><span>Guía visual para usar un cajero real.</span></button>
+    <button class="tile" onclick="atmForm('withdraw')"><span class="emoji">💵</span><strong>Retirar dinero</strong><span>Sacar efectivo de tu cuenta de práctica.</span></button>
+    <button class="tile" onclick="atmForm('deposit')"><span class="emoji">💳</span><strong>Depositar dinero</strong><span>Agregar a la cuenta efectivo que tienes en mano.</span></button>
+    <button class="tile" onclick="atmForm('balance')"><span class="emoji">👀</span><strong>Consultar saldo</strong><span>Ver cuánto dinero tienes en la cuenta.</span></button>
+    <button class="tile" onclick="transactions()"><span class="emoji">🧾</span><strong>Ver movimientos</strong><span>Revisar las operaciones anteriores.</span></button>
+  </div><div id="atmform"></div>
+  <details class="panel" style="margin-top:18px;background:#f5faf7"><summary style="font-weight:700;cursor:pointer;padding:8px">⚙️ Configurar saldo de práctica</summary>
+    <p class="muted">La persona o su acompañante pueden preparar un ejercicio con dinero ficticio. Este ajuste no es una transacción real y queda identificado en el historial.</p>
+    <div class="formgrid"><label>Dinero en cuenta (COP)<input id="practiceBalance" type="number" min="0" max="10000000" step="500" value="${state.balance}"></label><label>Efectivo disponible (COP)<input id="practiceCash" type="number" min="0" max="10000000" step="500" value="${state.cash}"></label></div>
+    <div class="row">${btn('Guardar saldo inicial','setPracticeBalances()')}${btn('Cancelar','atm()','secondary')}</div></details><div class="navbottom">${btn('Volver al inicio','home()','secondary')}${btn('🔊 Escuchar instrucciones',"speak('Este es un cajero de práctica. Puedes retirar dinero, depositar efectivo o consultar tu saldo. No uses claves reales.')",'blue')}</div></section>`;
+}
+
+function setPracticeBalances(){
+ const b=Number(document.getElementById('practiceBalance')?.value), c=Number(document.getElementById('practiceCash')?.value);
+ if(!Number.isFinite(b)||!Number.isFinite(c)||b<0||c<0||b>10000000||c>10000000){alert('Ingresa montos válidos entre $0 y $10.000.000.');return}
+ if(!confirm('¿Guardar estos saldos iniciales para la práctica? Esto cambiará los saldos ficticios disponibles.'))return;
+ const before=state.balance,beforeCash=state.cash;state.balance=Math.round(b);state.cash=Math.round(c);
+ state.history.unshift({date:new Date().toISOString(),type:'Ajuste de práctica',description:'Configuración de saldo inicial ficticio',amount:state.balance-before,balanceAfter:state.balance,cashAfter:state.cash,details:`Cuenta: ${money(before)} → ${money(state.balance)}; efectivo: ${money(beforeCash)} → ${money(state.cash)}`});
+ save();atm();
+}
+
+function atmForm(kind){
+  if(kind==='balance'){
+    $('#atmform').innerHTML=`<div class="feedback"><h3>💰 Tu saldo</h3><p>En tu cuenta de práctica tienes:</p><div class="big-number">${money(state.balance)}</div><p>También tienes ${money(state.cash)} en efectivo simulado.</p>${btn('Escuchar saldo',`speak('Tu saldo en la cuenta de práctica es de ${state.balance} pesos. Tienes ${state.cash} pesos en efectivo.')`,'secondary')}</div>`;
+    return;
+  }
+  const isW=kind==='withdraw';
+  $('#atmform').innerHTML=`<div class="panel" style="background:#f7faf7"><h3>${isW?'💵 Retirar dinero':'💳 Depositar dinero'}</h3>
+  <p>${isW?'¿Cuánto dinero quieres retirar?':'¿Cuánto efectivo quieres depositar en tu cuenta?'}</p>
+  <label for="atmAmount"><strong>Cantidad en pesos</strong></label><input id="atmAmount" type="number" min="1000" step="1000" inputmode="numeric" placeholder="Ej. 5000" style="display:block;width:100%;padding:14px;border:1px solid #b9cbc1;border-radius:12px;margin:8px 0 14px">
+  <p class="muted">${isW?'Disponible en cuenta: '+money(state.balance):'Efectivo disponible: '+money(state.cash)}</p>
+  <div class="row">${btn('Revisar operación',`confirmAtm('${kind}')`)}${btn('Cancelar','atm()','secondary')}</div><div id="atmResult"></div></div>`;
+}
+function confirmAtm(kind){
+  const input=$('#atmAmount'); const amount=Math.floor(Number(input.value));
+  const isW=kind==='withdraw';
+  const available=isW?state.balance:state.cash;
+  const result=$('#atmResult');
+  if(!Number.isFinite(amount)||amount<1000||amount%1000!==0){
+    result.innerHTML='<div class="feedback warning">Escribe una cantidad válida en múltiplos de $1.000, desde $1.000.</div>';return;
+  }
+  if(amount>available){
+    result.innerHTML=`<div class="feedback warning">No tienes suficiente ${isW?'saldo en la cuenta':'efectivo en mano'}. La cantidad disponible es ${money(available)}.</div>`;return;
+  }
+  const action=isW?'retirar':'depositar';
+  result.innerHTML=`<div class="feedback"><h3>Revisa antes de confirmar</h3><p>Vas a ${action} <strong>${money(amount)}</strong>.</p><p>${isW?'Tu cuenta disminuirá y tu efectivo en mano aumentará.':'Tu efectivo en mano disminuirá y tu cuenta aumentará.'}</p><div class="row">${btn('Sí, confirmar',`executeAtm('${kind}',${amount})`)}${btn('No, volver',"atmForm('"+kind+"')",'secondary')}</div></div>`;
+}
+function executeAtm(kind,amount){
+  if(kind==='withdraw'){
+    if(amount>state.balance)return atm();
+    state.balance-=amount;state.cash+=amount;
+    state.history.unshift({type:'Retiro en cajero',description:'Retiro de práctica',amount:-amount,balanceAfter:state.balance,date:new Date().toISOString()});
+  }else{
+    if(amount>state.cash)return atm();
+    state.cash-=amount;state.balance+=amount;
+    state.history.unshift({type:'Depósito en cajero',description:'Depósito de efectivo de práctica',amount:amount,balanceAfter:state.balance,date:new Date().toISOString()});
+  }
+  save();atm();
+  $('#atmform').innerHTML=`<div class="feedback"><h3>✅ Operación completada</h3><p>La operación se registró en tu cuenta ficticia.</p><p><strong>Saldo en cuenta:</strong> ${money(state.balance)}</p><p><strong>Efectivo en mano:</strong> ${money(state.cash)}</p>${btn('Ver comprobante','receipt()','secondary')}${btn('Ver transacciones','transactions()')}</div>`;
+  speak('Operación completada. Tu saldo de práctica es de '+state.balance+' pesos.');
+}
+function receipt(){
+  const t=state.history[0];if(!t){transactions();return}
+  $('#app').innerHTML=`<section class="panel"><h2>🧾 Comprobante de práctica</h2><div class="feedback"><p><strong>Operación:</strong> ${esc(t.type)}</p><p><strong>Fecha:</strong> ${new Date(t.date||Date.now()).toLocaleString('es-CO')}</p><p><strong>Valor:</strong> ${money(Math.abs(t.amount||0))}</p><p><strong>Saldo después de la operación:</strong> ${money(t.balanceAfter??state.balance)}</p><p class="muted">Este comprobante es ficticio y no sirve como comprobante bancario.</p></div><div class="navbottom">${btn('Ver movimientos','transactions()')}${btn('Volver al cajero','atm()','secondary')}</div></section>`;
+}
+function transactions(){
+  const rows=state.history||[];
+  $('#app').innerHTML=`<section class="panel"><div class="section-head"><div><h2>🧾 Mis transacciones</h2><p class="muted">Movimientos de la cuenta ficticia en este dispositivo.</p></div><span class="pill">DINERO FICTICIO</span></div>
+  <div class="statgrid"><div class="stat"><span class="muted">Saldo actual</span><strong>${money(state.balance)}</strong></div><div class="stat"><span class="muted">Efectivo en mano</span><strong>${money(state.cash)}</strong></div><div class="stat"><span class="muted">Movimientos</span><strong>${rows.length}</strong></div></div>
+  ${rows.length?`<div class="tablewrap"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px;border-bottom:2px solid #dce8e1">Movimiento</th><th style="text-align:right;padding:10px;border-bottom:2px solid #dce8e1">Valor</th><th style="text-align:right;padding:10px;border-bottom:2px solid #dce8e1">Saldo</th></tr></thead><tbody>${rows.map(t=>`<tr><td style="padding:12px 10px;border-bottom:1px solid #dce8e1"><strong>${esc(t.type||'Movimiento')}</strong><br><small class="muted">${esc(t.description||'Operación de práctica')} · ${t.date?new Date(t.date).toLocaleString('es-CO'):'Fecha anterior'}</small></td><td style="text-align:right;padding:12px 10px;border-bottom:1px solid #dce8e1;color:${(t.amount||0)<0?'#a93e38':'#167a55'}">${(t.amount||0)>0?'+':''}${money(t.amount||0)}</td><td style="text-align:right;padding:12px 10px;border-bottom:1px solid #dce8e1">${t.balanceAfter==null?'—':money(t.balanceAfter)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="feedback"><h3>Aún no hay movimientos</h3><p>Cuando hagas una compra, un retiro o un depósito de práctica, aparecerá aquí.</p></div>'}
+  <p class="muted">Los movimientos antiguos del prototipo pueden no tener fecha ni saldo registrado. Las nuevas operaciones incluyen esos datos.</p>
+  <div class="navbottom">${btn('🏧 Ir al cajero','atm()')}${btn('Volver al inicio','home()','secondary')}${btn('🔊 Escuchar resumen',`speak('Tienes ${rows.length} movimientos registrados. Tu saldo de práctica es de ${state.balance} pesos.')`,'blue')}</div></section>`;
+}
+
+function caregiver(){$('#app').innerHTML=`<section class="panel"><div class="section-head"><div><h2>👥 Panel de acompañante</h2><p class="muted">Vista de demostración con datos guardados en este dispositivo.</p></div><span class="pill">PERFIL DE PRUEBA</span></div><div class="statgrid"><div class="stat">Actividades<strong>${Object.values(state.lessons).filter(Boolean).length}/4</strong></div><div class="stat">Gasto simulado<strong>${money(state.spent)}</strong></div><div class="stat">Ahorro simulado<strong>${money(state.savings)}</strong></div></div><h3>Habilidades practicadas</h3>${[['shopping','Practicar compras'],['budget','Mi presupuesto'],['savings','Mi ahorro'],['fraud','Cuidado con fraudes']].map(([k,n])=>`<div class="barrow"><label>${state.lessons[k]?'✅':'◯'} ${n}</label><div class="progress"><div style="width:${state.lessons[k]?100:0}%"></div></div></div>`).join('')}<div class="feedback"><strong>Orientación:</strong> reconoce los avances, permite repetir los ejercicios y ofrece ayuda sin tomar todas las decisiones por la persona.</div><p class="muted">Este panel es ilustrativo, no una cuenta protegida ni un sistema clínico de evaluación.</p><div class="navbottom">${btn('Volver al inicio','home()','secondary')}${btn('🆘 Necesito ayuda','help()','blue')}</div></section>`}
+function resetDemo(){if(confirm('¿Quieres borrar los avances de esta demostración y empezar de nuevo?')){state=initial();save();home()}}
+home();
+</script>
+</body></html>
